@@ -1,0 +1,19 @@
+$ git log --oneline
+1881a05 Add retry_with_backoff to fetch_json with tests
+e158a18 Baseline starter project
+
+$ git diff --stat main..claude-code-run
+ httpclient.py      | 117 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ test_httpclient.py | 114 ++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 230 insertions(+), 1 deletion(-)
+
+$ pytest -q
+.............                                                            [100%]
+13 passed in 0.06s
+$ ruff check .
+test_httpclient.py:21:5: S110 `try`-`except`-`pass` detected, consider logging the exception
+test_httpclient.py:21:12: BLE001 Do not catch blind exception: `Exception`
+Found 2 errors.
+
+$ mypy .
+Success: no issues found in 2 source files

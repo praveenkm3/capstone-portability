@@ -3,3 +3,10 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Per-tool worktrees (each is checked out on its own branch)
+/claude-code/
+/copilot/
+/cursor/
+/opencode/
+.DS_Store
