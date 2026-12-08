@@ -103,9 +103,13 @@ Run these in the tool's folder:
 .venv/bin/pytest -q
 .venv/bin/ruff check .
 .venv/bin/mypy .
-git status --short
-git diff --stat
+git diff --stat main...<tool>-run     # three dots; e.g. main...cursor-run
 ```
+
+Use the **three-dot** form. With two dots (`main..cursor-run`) git also lists
+`main`'s STEPS.md, results file and screenshots as "deleted", which makes the
+tool look out of scope. Before taking the screenshot press **Cmd + K** in the
+terminal to wipe old output.
 
 What to look for:
 - **Tests**: all pass. Count how many new tests it added.
